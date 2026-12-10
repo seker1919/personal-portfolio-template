@@ -21,6 +21,10 @@ A modern, dark-themed personal portfolio template with an animated snowfall canv
 
 [**✨ Features**](#-features) · [**🚀 Getting Started**](#-getting-started) · [**⚙️ Admin Panel**](#-admin-panel) · [**🌐 Multi-Language**](#-multi-language)
 
+<br />
+
+<img src="preview.png" alt="Personal Portfolio Full-Screen Preview" width="100%" />
+
 </div>
 
 A pure static HTML/CSS/JS personal website template — no framework, no bundler, and no backend server required. All edits made inside the Admin Panel persist cleanly in `localStorage`.

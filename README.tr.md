@@ -14,6 +14,10 @@ Koyu temalı, gerçekçi kar yağışı efektli, 7 dilde otomatik algılamalı, 
 
 [**✨ Özellikler**](#-özellikler) · [**🚀 Başlangıç**](#-başlangıç) · [**⚙️ Admin Paneli**](#-admin-paneli) · [**🌐 Çoklu Dil**](#-çoklu-dil)
 
+<br />
+
+<img src="preview.png" alt="Kişisel Portfolyo Tam Ekran Önizleme" width="100%" />
+
 </div>
 
 Herhangi bir framework veya backend gerektirmeyen saf HTML/CSS/JS kişisel web şablonu. Admin Paneli üzerinden yapılan tüm düzenlemeler tarayıcıdaki `localStorage` alanında saklanır.

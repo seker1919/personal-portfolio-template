@@ -1,5 +1,5 @@
 (() => {
-  const STORAGE_KEY = "username_portfolio_data_v14";
+  const STORAGE_KEY = "username_portfolio_data_v15";
   const INBOX_KEY = "username_portfolio_inbox_v1";
   const LANG_KEY = "username_portfolio_lang_v1";
   const PIN_KEY = "username_admin_pin_v1";
@@ -528,10 +528,11 @@
         { title: "🪟 İşletim Sistemi", meta: "Microsoft Windows 11 Pro", desc: "64-bit", url: "https://www.microsoft.com/tr-tr/windows/windows-11" }
       ],
       setupHistory: [
-        { title: "🎮 Ekran Kartı Yenilemesi", meta: "Önceki → Güncel", desc: "8GB Çift Fanlı GPU → 16GB Triple-Fan GPU (3 Fanlı) yükseltmesi." },
-        { title: "🖥️ Monitör Deneyimi & Geçişi", meta: "180Hz → 250Hz → 4K", desc: "34-inch Ultrawide Monitor (180 Hz) deneyiminden 27-inch Curved Monitor (250 Hz)'e geçiş; sırada 27-inch 4K 160Hz Monitor (4K 160 Hz)." },
-        { title: "💿 4 TB Depolama Revizyonu", meta: "Depolama", desc: "Previous SATA SSD serisinden yüksek kapasiteli 4TB SATA 3.0 SSD arşiv diskine geçiş." },
-        { title: "⚡ AM5 & DDR5 Platform Geçişi", meta: "Sistem Çekirdeği", desc: "Modern çok çekirdekli işlemci ve DDR5 bellek mimarisine tam yükseltme." }
+        { title: "🎮 Ekran Kartı: 8GB Çift Fanlı → RTX 4060 Ti 16GB (3 Fanlı)", meta: "Eski → Yeni", desc: "8GB bellekli karttan 16GB GDDR6 bellekli ve 3 fanlı NVIDIA GeForce RTX 4060 Ti modeline geçiş." },
+        { title: "🖥️ Monitör: 34-inch Ultrawide Monitor (180 Hz) → 27-inch Curved Monitor (250 Hz)", meta: "Eski → Yeni → Yakında", desc: "180 Hz Ultrawide'dan 250 Hz Curved'a geçiş; sıradaki yükseltme 27-inch 4K 160Hz Monitor (4K 160 Hz)." },
+        { title: "💿 4 TB SSD: Previous SATA SSD → 4TB SATA 3.0 SSD", meta: "Eski → Yeni", desc: "Previous SATA SSD serisinden güncel 4TB SATA 3.0 SSD 2.5\" SATA arşiv diskine geçiş." },
+        { title: "💾 Hızlı Depolama: Standart SATA → 1TB PCIe 4.0 NVMe SSD", meta: "Eski → Yeni", desc: "Sistem ve oyun yüklemeleri için PCIe 4.0 NVMe M.2 + 1TB SATA SSD SATA kombinasyonuna geçiş." },
+        { title: "⚡ Platform: DDR4 Sistem → Ryzen 7 7800X3D & 32GB DDR5", meta: "Eski → Yeni", desc: "Önceki DDR4 platformdan Desktop Processor 8-Core, Micro-ATX AM5 Motherboard ve 32GB 6000MHz DDR5'e tam yükseltme." }
       ]
     },
     en: {
@@ -580,10 +581,11 @@
         { title: "🪟 Operating System", meta: "Microsoft Windows 11 Pro", desc: "64-bit", url: "https://www.microsoft.com/en-us/windows/windows-11" }
       ],
       setupHistory: [
-        { title: "🎮 GPU Upgrade", meta: "Previous → Current", desc: "Upgraded from 8GB Dual-Fan GPU to 16GB Triple-Fan GPU (Triple-Fan)." },
-        { title: "🖥️ Display Evolution", meta: "180Hz → 250Hz → 4K", desc: "Moved from 34-inch Ultrawide Monitor (180 Hz) to 27-inch Curved Monitor (250 Hz); next up: 27-inch 4K 160Hz Monitor (4K 160 Hz)." },
-        { title: "💿 4 TB Storage Revision", meta: "Storage", desc: "Transitioned from Previous SATA SSD series to high-capacity 4TB SATA 3.0 SSD archive drive." },
-        { title: "⚡ AM5 & DDR5 Platform", meta: "Core Upgrade", desc: "Full platform upgrade to Full platform upgrade to modern multi-core CPU and DDR5 memory." }
+        { title: "🎮 GPU: 8GB Dual-Fan → RTX 4060 Ti 16GB (Triple-Fan)", meta: "Old → New", desc: "Upgraded from an 8GB dual-fan GPU to the 16GB GDDR6 triple-fan NVIDIA GeForce RTX 4060 Ti." },
+        { title: "🖥️ Monitor: 34-inch Ultrawide Monitor (180 Hz) → 27-inch Curved Monitor (250 Hz)", meta: "Old → New → Next", desc: "Moved from 180 Hz Ultrawide to 250 Hz Curved; next upgrade: 27-inch 4K 160Hz Monitor (4K 160 Hz)." },
+        { title: "💿 4 TB SSD: Previous SATA SSD → 4TB SATA 3.0 SSD", meta: "Old → New", desc: "Transitioned from Previous SATA SSD series to the 4TB SATA 3.0 SSD 2.5\" SATA archive drive." },
+        { title: "💾 Fast Storage: Standard SATA → 1TB PCIe 4.0 NVMe SSD", meta: "Old → New", desc: "Upgraded OS & active storage to PCIe 4.0 NVMe M.2 paired with 1TB SATA SSD SATA." },
+        { title: "⚡ Platform: DDR4 System → Ryzen 7 7800X3D & 32GB DDR5", meta: "Old → New", desc: "Full platform upgrade from DDR4 to Desktop Processor 8-Core, Micro-ATX AM5 Motherboard, and 32GB 6000MHz DDR5." }
       ]
     }
   };
@@ -995,7 +997,7 @@
 
     document.getElementById("setup-grid").innerHTML = getLocalizedSection("setup")
       .map((sp) => {
-        const epeyUrl = sp.url || `https://www.epey.com/ara/
+        const epeyUrl = sp.url || `https://www.epey.com/ara/`;
         return `
         <a class="setup-card" href="${escapeHtml(epeyUrl)}" target="_blank" rel="noopener noreferrer" title="Epey'de incele">
           <span class="setup-label">${escapeHtml(sp.title)}</span>
