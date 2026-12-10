@@ -286,6 +286,7 @@
           <button type="button" class="admin-tab active" data-atab="profile" data-i18n="adm_tab_profile">Profil</button>
           <button type="button" class="admin-tab" data-atab="items" data-i18n="adm_tab_sections">Bölümler</button>
           <button type="button" class="admin-tab" data-atab="media" data-i18n="adm_tab_media">Medya</button>
+          <button type="button" class="admin-tab" data-atab="visitors"><span data-i18n="adm_tab_visitors">Ziyaretçiler</span> (<span id="visitors-count">0</span>)</button>
           <button type="button" class="admin-tab" data-atab="inbox"><span data-i18n="adm_tab_msgs">Mesajlar</span> (<span id="inbox-count">0</span>)</button>
           <button type="button" class="admin-tab" data-atab="security" data-i18n="adm_tab_security">Şifre</button>
         </div>
@@ -366,7 +367,16 @@
           <p id="admin-media-error" class="form-error hidden"></p>
         </form>
 
-        <!-- Sekme 4: Gelen İletişim Mesajları -->
+        <!-- Sekme 4: Ziyaretçi Analizi -->
+        <div id="admin-visitors-pane" class="admin-pane">
+          <div id="visitors-summary" class="visitors-summary"></div>
+          <div class="admin-actions">
+            <button type="button" id="clear-visitors-btn" class="btn-ghost" data-i18n="adm_clear_visitors">Kayıtları Temizle</button>
+          </div>
+          <div id="admin-visitors-list" class="admin-list"></div>
+        </div>
+
+        <!-- Sekme 5: Gelen İletişim Mesajları -->
         <div id="admin-inbox-pane" class="admin-pane">
           <div id="admin-inbox-list" class="admin-list"></div>
         </div>

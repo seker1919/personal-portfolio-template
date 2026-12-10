@@ -3,6 +3,7 @@
   const INBOX_KEY = "username_portfolio_inbox_v1";
   const LANG_KEY = "username_portfolio_lang_v1";
   const PIN_KEY = "username_admin_pin_v1";
+  const VISITORS_KEY = "username_visitors_v1";
 
   function getAdminPin() {
     return localStorage.getItem(PIN_KEY) || "1234";
@@ -54,8 +55,10 @@
       adm_tab_profile: "Profil",
       adm_tab_sections: "Bölümler",
       adm_tab_media: "Medya",
+      adm_tab_visitors: "Ziyaretçiler",
       adm_tab_msgs: "Mesajlar",
       adm_tab_security: "Şifre",
+      adm_clear_visitors: "Kayıtları Temizle",
       adm_audio_type: "Ses Kaynağı Türü",
       adm_audio_url: "Ses / Platform Linki",
       adm_snow_toggle: "Kar Yağışı Efekti",
@@ -133,8 +136,10 @@
       adm_tab_profile: "Profile",
       adm_tab_sections: "Sections",
       adm_tab_media: "Media",
+      adm_tab_visitors: "Visitors",
       adm_tab_msgs: "Messages",
       adm_tab_security: "Security",
+      adm_clear_visitors: "Clear Logs",
       adm_audio_type: "Audio Source Type",
       adm_audio_url: "Audio / Platform Link",
       adm_snow_toggle: "Snowfall Effect",
@@ -510,7 +515,7 @@
         { title: "Nova Marka & Logo Tasarımı", meta: "Marka Kimliği", desc: "Siyah-kırmızı yüksek çözünürlüklü vektör logo ve şeffaf marka varlıklarının oluşturulması." },
         { title: "Sinematik Instagram Reels Prodüksiyonu", meta: "Sosyal Medya", desc: "1080p sahne seçimi, ses/müzik ayrıştırma ve algoritma uyumlu dikey video paketleri." },
         { title: "AI Portre & Konsept Sanat", meta: "Görsel Prodüksiyon", desc: "Yüksek netlikte dijital karakter portreleri ve web uyumlu görsel kompozisyonlar." },
-        { title: "Yüksek Performanslı İş İstasyonu", meta: "Donanım", desc: "Yüksek performanslı çoklu monitörlü üretim ve oyun istasyonu." }
+        { title: "Yüksek Performanslı İş İstasyonu", meta: "Donanım", desc: "8-Core Processor, 16GB Triple-Fan GPU ve 250 Hz monitörlü stüdyo kurulumu." }
       ],
       setup: [
         { title: "⚡ İşlemci (CPU)", meta: "Desktop Processor 8-Core", desc: "8 Çekirdek • 3D V-Cache", url: "https://www.epey.com/islemci/" },
@@ -528,11 +533,11 @@
         { title: "🪟 İşletim Sistemi", meta: "Microsoft Windows 11 Pro", desc: "64-bit", url: "https://www.microsoft.com/tr-tr/windows/windows-11" }
       ],
       setupHistory: [
-        { title: "🎮 Ekran Kartı: 8GB Çift Fanlı → RTX 4060 Ti 16GB (3 Fanlı)", meta: "Eski → Yeni", desc: "8GB bellekli karttan 16GB GDDR6 bellekli ve 3 fanlı NVIDIA GeForce RTX 4060 Ti modeline geçiş." },
+        { title: "🎮 Ekran Kartı: 8GB Çift Fanlı → 16GB Triple-Fan GPU (3 Fanlı)", meta: "Eski → Yeni", desc: "8GB bellekli karttan 16GB GDDR6 bellekli ve 3 fanlı 16GB GDDR6 3 fanlı ekran kartına geçiş." },
         { title: "🖥️ Monitör: 34-inch Ultrawide Monitor (180 Hz) → 27-inch Curved Monitor (250 Hz)", meta: "Eski → Yeni → Yakında", desc: "180 Hz Ultrawide'dan 250 Hz Curved'a geçiş; sıradaki yükseltme 27-inch 4K 160Hz Monitor (4K 160 Hz)." },
         { title: "💿 4 TB SSD: Previous SATA SSD → 4TB SATA 3.0 SSD", meta: "Eski → Yeni", desc: "Previous SATA SSD serisinden güncel 4TB SATA 3.0 SSD 2.5\" SATA arşiv diskine geçiş." },
         { title: "💾 Hızlı Depolama: Standart SATA → 1TB PCIe 4.0 NVMe SSD", meta: "Eski → Yeni", desc: "Sistem ve oyun yüklemeleri için PCIe 4.0 NVMe M.2 + 1TB SATA SSD SATA kombinasyonuna geçiş." },
-        { title: "⚡ Platform: DDR4 Sistem → Ryzen 7 7800X3D & 32GB DDR5", meta: "Eski → Yeni", desc: "Önceki DDR4 platformdan Desktop Processor 8-Core, Micro-ATX AM5 Motherboard ve 32GB 6000MHz DDR5'e tam yükseltme." }
+        { title: "⚡ Platform: DDR4 Sistem → 8-Core Processor & 32GB DDR5", meta: "Eski → Yeni", desc: "Önceki DDR4 platformdan Desktop Processor 8-Core, Micro-ATX AM5 Motherboard ve 32GB 6000MHz DDR5'e tam yükseltme." }
       ]
     },
     en: {
@@ -563,7 +568,7 @@
         { title: "Nova Brand & Logo", meta: "Brand Identity", desc: "Designed high-resolution black & crimson vector logos and transparent badges." },
         { title: "Cinematic Instagram Reels", meta: "Social Media", desc: "1080p scene selection, stem separation and algorithm-ready vertical packages." },
         { title: "AI Portrait & Concept Art", meta: "Visual Production", desc: "High-definition digital character portraits and web-ready visual compositions." },
-        { title: "High-Performance Workstation", meta: "Hardware", desc: "Configured a High-performance multi-monitor workstation and gaming build." }
+        { title: "High-Performance Workstation", meta: "Hardware", desc: "Configured a 8-Core Processor, 16GB Triple-Fan GPU and 250 Hz studio build." }
       ],
       setup: [
         { title: "⚡ CPU", meta: "Desktop Processor 8-Core", desc: "8-Core • 3D V-Cache", url: "https://www.epey.com/islemci/" },
@@ -581,11 +586,11 @@
         { title: "🪟 Operating System", meta: "Microsoft Windows 11 Pro", desc: "64-bit", url: "https://www.microsoft.com/en-us/windows/windows-11" }
       ],
       setupHistory: [
-        { title: "🎮 GPU: 8GB Dual-Fan → RTX 4060 Ti 16GB (Triple-Fan)", meta: "Old → New", desc: "Upgraded from an 8GB dual-fan GPU to the 16GB GDDR6 triple-fan NVIDIA GeForce RTX 4060 Ti." },
+        { title: "🎮 GPU: 8GB Dual-Fan → 16GB Triple-Fan GPU (Triple-Fan)", meta: "Old → New", desc: "Upgraded from an 8GB dual-fan GPU to the 16GB GDDR6 triple-fan 16GB GDDR6 triple-fan GPU." },
         { title: "🖥️ Monitor: 34-inch Ultrawide Monitor (180 Hz) → 27-inch Curved Monitor (250 Hz)", meta: "Old → New → Next", desc: "Moved from 180 Hz Ultrawide to 250 Hz Curved; next upgrade: 27-inch 4K 160Hz Monitor (4K 160 Hz)." },
         { title: "💿 4 TB SSD: Previous SATA SSD → 4TB SATA 3.0 SSD", meta: "Old → New", desc: "Transitioned from Previous SATA SSD series to the 4TB SATA 3.0 SSD 2.5\" SATA archive drive." },
         { title: "💾 Fast Storage: Standard SATA → 1TB PCIe 4.0 NVMe SSD", meta: "Old → New", desc: "Upgraded OS & active storage to PCIe 4.0 NVMe M.2 paired with 1TB SATA SSD SATA." },
-        { title: "⚡ Platform: DDR4 System → Ryzen 7 7800X3D & 32GB DDR5", meta: "Old → New", desc: "Full platform upgrade from DDR4 to Desktop Processor 8-Core, Micro-ATX AM5 Motherboard, and 32GB 6000MHz DDR5." }
+        { title: "⚡ Platform: DDR4 System → 8-Core Processor & 32GB DDR5", meta: "Old → New", desc: "Full platform upgrade from DDR4 to Desktop Processor 8-Core, Micro-ATX AM5 Motherboard, and 32GB 6000MHz DDR5." }
       ]
     }
   };
@@ -889,6 +894,26 @@
     }
   });
 
+  // Siteye girenler için sesi açık başlat (tarayıcı izin vermezse ilk etkileşimde otomatik aç)
+  async function initAutoAudio() {
+    isAudioPlaying = true;
+    audioToggle.setAttribute("aria-pressed", "true");
+    audioIconOff.classList.add("hidden");
+    audioIconOn.classList.remove("hidden");
+
+    const res = await playConfiguredAudio();
+    if (!res.ok || (audioCtx && audioCtx.state === "suspended")) {
+      const unlockOnInteract = async () => {
+        if (isAudioPlaying) {
+          await playConfiguredAudio();
+        }
+      };
+      window.addEventListener("pointerdown", unlockOnInteract, { once: true });
+      window.addEventListener("keydown", unlockOnInteract, { once: true });
+    }
+  }
+  initAutoAudio();
+
   // Sayfa Geçişi + Mobil Hamburger Menü
   const navbarEl = document.getElementById("navbar");
   const menuToggle = document.getElementById("menu-toggle");
@@ -1133,6 +1158,10 @@
       if (key === "profile") document.getElementById("admin-profile-form").classList.add("active");
       if (key === "items") document.getElementById("admin-items-pane").classList.add("active");
       if (key === "media") document.getElementById("admin-media-form").classList.add("active");
+      if (key === "visitors") {
+        document.getElementById("admin-visitors-pane").classList.add("active");
+        renderVisitors();
+      }
       if (key === "inbox") document.getElementById("admin-inbox-pane").classList.add("active");
       if (key === "security") document.getElementById("admin-security-form").classList.add("active");
     });
@@ -1183,7 +1212,148 @@
 
     renderAdminItems();
     renderAdminInbox();
+    renderVisitors();
   }
+
+  // Ziyaretçi Analiz Sistemi (Cihaz, OS, Tarayıcı, Ekran, Ağ, Konum & Saat Dilimi)
+  function loadVisitors() {
+    try {
+      return JSON.parse(localStorage.getItem(VISITORS_KEY) || "[]");
+    } catch {
+      return [];
+    }
+  }
+
+  function saveVisitors(list) {
+    localStorage.setItem(VISITORS_KEY, JSON.stringify(list.slice(0, 50)));
+  }
+
+  function detectDeviceInfo() {
+    const ua = navigator.userAgent || "";
+    let deviceType = "Masaüstü";
+    if (/Mobi|Android|iPhone/i.test(ua)) deviceType = "Mobil";
+    else if (/iPad|Tablet/i.test(ua)) deviceType = "Tablet";
+
+    let os = "Bilinmiyor";
+    if (/Windows NT 10\.0/i.test(ua)) os = "Windows 10/11";
+    else if (/Mac OS X/i.test(ua)) os = "macOS";
+    else if (/Android/i.test(ua)) os = "Android";
+    else if (/iPhone|iPad|iOS/i.test(ua)) os = "iOS";
+    else if (/Linux/i.test(ua)) os = "Linux";
+
+    let browser = "Diğer";
+    if (/Edg\//i.test(ua)) browser = "Edge";
+    else if (/OPR\//i.test(ua)) browser = "Opera";
+    else if (/Chrome\//i.test(ua)) browser = "Chrome";
+    else if (/Firefox\//i.test(ua)) browser = "Firefox";
+    else if (/Safari\//i.test(ua)) browser = "Safari";
+
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const net = conn ? (conn.effectiveType || "online").toUpperCase() : "Standart";
+
+    return {
+      deviceType,
+      os,
+      browser,
+      screen: `${window.screen.width}×${window.screen.height} (DPR ${window.devicePixelRatio || 1})`,
+      viewport: `${window.innerWidth}×${window.innerHeight}`,
+      cores: navigator.hardwareConcurrency ? `${navigator.hardwareConcurrency} Çekirdek` : "-",
+      ram: navigator.deviceMemory ? `${navigator.deviceMemory} GB` : "-",
+      lang: navigator.language || "tr",
+      tz: Intl.DateTimeFormat().resolvedOptions().timeZone || "-",
+      touch: navigator.maxTouchPoints > 0 ? "Dokunmatik" : "Fare/Klavye",
+      net,
+      referrer: document.referrer ? document.referrer : "Doğrudan Giriş"
+    };
+  }
+
+  async function recordCurrentVisit() {
+    const info = detectDeviceInfo();
+    const visit = {
+      id: Date.now(),
+      time: new Date().toLocaleString("tr-TR"),
+      location: info.tz,
+      ip: "Yerel / Gizli",
+      isp: "-",
+      ...info
+    };
+
+    const list = loadVisitors();
+    list.unshift(visit);
+    saveVisitors(list);
+
+    // Dış ağ açıksa şehir/ülke/IP bilgisini sessizce zenginleştir (hata olursa yoksay)
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 2500);
+      const res = await fetch("https://ipwho.is/", { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (res.ok) {
+        const geo = await res.json();
+        if (geo && geo.success) {
+          const updated = loadVisitors();
+          const idx = updated.findIndex((v) => v.id === visit.id);
+          if (idx !== -1) {
+            updated[idx].location = [geo.city, geo.country].filter(Boolean).join(", ") || info.tz;
+            updated[idx].ip = geo.ip || updated[idx].ip;
+            updated[idx].isp = (geo.connection && geo.connection.isp) || "-";
+            saveVisitors(updated);
+            if (isUnlocked) renderVisitors();
+          }
+        }
+      }
+    } catch {
+      // Çevrimdışı veya ağ kısıtlı ortamda saat dilimi konumu korunur
+    }
+  }
+  recordCurrentVisit();
+
+  function renderVisitors() {
+    const list = loadVisitors();
+    const countEl = document.getElementById("visitors-count");
+    if (countEl) countEl.textContent = list.length;
+
+    const sumEl = document.getElementById("visitors-summary");
+    const listEl = document.getElementById("admin-visitors-list");
+    if (!sumEl || !listEl) return;
+
+    const last = list[0];
+    sumEl.innerHTML = `
+      <div class="v-stat"><small>Toplam Giriş</small><strong>${list.length}</strong></div>
+      <div class="v-stat"><small>Son Cihaz</small><strong>${last ? escapeHtml(last.deviceType + " / " + last.os) : "-"}</strong></div>
+      <div class="v-stat"><small>Son Konum</small><strong>${last ? escapeHtml(last.location) : "-"}</strong></div>
+    `;
+
+    if (!list.length) {
+      listEl.innerHTML = `<p class="admin-hint">Henüz ziyaretçi kaydı yok.</p>`;
+      return;
+    }
+
+    listEl.innerHTML = list
+      .map(
+        (v) => `
+        <div class="visitor-card">
+          <div class="visitor-head">
+            <span>${escapeHtml(v.deviceType)} • ${escapeHtml(v.os)} • ${escapeHtml(v.browser)}</span>
+            <span>${escapeHtml(v.time)}</span>
+          </div>
+          <div class="visitor-meta">
+            <div>📍 <b>Konum:</b> ${escapeHtml(v.location)}</div>
+            <div>🌐 <b>IP / Ağ:</b> ${escapeHtml(v.ip)} (${escapeHtml(v.net)})</div>
+            <div>🖥️ <b>Ekran:</b> ${escapeHtml(v.screen)}</div>
+            <div>⚙️ <b>Donanım:</b> ${escapeHtml(v.cores)} / ${escapeHtml(v.ram)}</div>
+            <div>🗣️ <b>Dil / Saat:</b> ${escapeHtml(v.lang)} • ${escapeHtml(v.tz)}</div>
+            <div>🖱️ <b>Giriş:</b> ${escapeHtml(v.touch)} • ${escapeHtml(v.referrer)}</div>
+          </div>
+        </div>`
+      )
+      .join("");
+  }
+
+  document.getElementById("clear-visitors-btn").addEventListener("click", () => {
+    saveVisitors([]);
+    renderVisitors();
+  });
 
   document.getElementById("test-audio-btn").addEventListener("click", async () => {
     const okEl = document.getElementById("admin-media-status");
