@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova — Ana Sayfa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Opsiyonel Arka Plan Video & Gerçekçi Kar Yağışı Efekti -->
+  <div class="bg-media" aria-hidden="true">
+    <video id="bg-video" autoplay muted loop playsinline preload="auto">
+      <source src="bg.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <audio id="bg-audio" loop preload="auto">
+    <source src="bg.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Üst Menü -->
+  <header class="header">
+    <a href="#home" class="logo" data-page="home" id="nav-logo">Nova</a>
+
+    <div class="header-right">
+      <nav class="navbar" id="navbar" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-page="home" data-i18n="nav_home">Ana Sayfa</a>
+        <a href="#services" class="nav-link" data-page="services" data-i18n="nav_services">Hizmetler</a>
+        <a href="#skills" class="nav-link" data-page="skills" data-i18n="nav_skills">Yetenekler</a>
+        <a href="#setup" class="nav-link" data-page="setup" data-i18n="nav_setup">Sistem</a>
+        <a href="#experience" class="nav-link" data-page="experience" data-i18n="nav_experience">Deneyim</a>
+        <a href="#contact" class="nav-link" data-page="contact" data-i18n="nav_contact">İletişim</a>
+      </nav>
+
+      <div class="header-actions">
+        <select id="lang-select" class="lang-select" aria-label="Dil Seçimi" title="Dil / Language">
+          <option value="tr">🇹🇷 TR</option>
+          <option value="en">🇬🇧 EN</option>
+          <option value="de">🇩🇪 DE</option>
+          <option value="fr">🇫🇷 FR</option>
+          <option value="es">🇪🇸 ES</option>
+          <option value="ru">🇷🇺 RU</option>
+          <option value="ar">🇸🇦 AR</option>
+        </select>
+
+        <button
+          id="audio-toggle"
+          class="icon-btn"
+          type="button"
+          aria-pressed="false"
+          title="Toggle background audio"
+        >
+          <svg id="audio-icon-off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <svg id="audio-icon-on" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+
+        <button
+          id="admin-open-btn"
+          class="icon-btn"
+          type="button"
+          title="Admin Panel"
+          aria-label="Open Admin Panel"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </button>
+
+        <button
+          id="menu-toggle"
+          class="icon-btn menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-label="Menüyü Aç"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SAYFA 1: HOME -->
+  <main id="page-home" class="page active home">
+    <div class="home-img">
+      <div class="img-wrap">
+        <div class="img-oval">
+          <svg class="portrait-svg" viewBox="0 0 360 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Alex portrait">
+            <defs>
+              <radialGradient id="moonGrad" cx="46%" cy="38%" r="52%">
+                <stop offset="0%" stop-color="#ff3b30" />
+                <stop offset="68%" stop-color="#e01e1e" />
+                <stop offset="100%" stop-color="#7c0707" />
+              </radialGradient>
+              <radialGradient id="skinShade" cx="35%" cy="35%" r="70%">
+                <stop offset="0%" stop-color="#d7c2be" />
+                <stop offset="55%" stop-color="#6e4b4b" />
+                <stop offset="100%" stop-color="#170d0e" />
+              </radialGradient>
+              <linearGradient id="suitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#221e22" />
+                <stop offset="55%" stop-color="#0d0b0d" />
+                <stop offset="100%" stop-color="#040405" />
+              </linearGradient>
+            </defs>
+            <rect width="360" height="460" fill="#000000" />
+            <circle cx="176" cy="176" r="144" fill="url(#moonGrad)" />
+            <circle cx="236" cy="122" r="24" fill="#b91313" opacity="0.45" />
+            <circle cx="258" cy="172" r="14" fill="#a80f0f" opacity="0.4" />
+            <circle cx="132" cy="108" r="18" fill="#b91313" opacity="0.32" />
+            <circle cx="215" cy="218" r="20" fill="#9c0b0b" opacity="0.35" />
+            <path d="M138 228 L138 282 L195 292 L190 218 Z" fill="#180e10" />
+            <path d="M126 142 C118 165, 114 176, 108 188 C111 192, 117 194, 118 199 C117 203, 114 205, 117 209 C118 212, 116 216, 120 222 C125 231, 139 235, 154 232 C176 227, 194 204, 196 172 C197 142, 166 122, 126 142 Z" fill="url(#skinShade)" />
+            <path d="M122 178 Q129 175 136 179" stroke="#140b0c" stroke-width="2.4" fill="none" stroke-linecap="round" />
+            <ellipse cx="174" cy="183" rx="7" ry="12" fill="#8f6664" />
+            <circle cx="174" cy="196" r="2.2" fill="#e5d5d5" />
+            <path d="M98 168 C94 128, 120 88, 164 82 C206 76, 240 105, 244 146 C248 182, 232 214, 212 228 L194 218 C202 192, 198 168, 184 156 C172 146, 152 150, 140 162 L124 176 L112 162 L98 168 Z" fill="#09080a" />
+            <path d="M124 128 C108 140, 100 158, 104 176 C112 162, 122 154, 134 150 Z" fill="#0d0b0e" />
+            <path d="M148 116 C132 132, 124 152, 128 172 C136 156, 146 144, 160 138 Z" fill="#070608" />
+            <path d="M174 86 C198 76, 224 88, 234 108 C218 98, 202 98, 188 104 Z" fill="#09080a" />
+            <path d="M214 114 C236 116, 250 134, 248 156 C238 140, 226 132, 212 128 Z" fill="#09080a" />
+            <path d="M72 460 L96 312 C104 282, 128 262, 160 258 L208 264 C248 272, 282 308, 294 365 L312 460 Z" fill="url(#suitGrad)" />
+            <path d="M138 266 L116 322 L148 390 L166 340 Z" fill="#181519" />
+            <path d="M196 264 L218 320 L176 392 L166 340 Z" fill="#141115" />
+            <path d="M150 264 L168 355 L188 266 Z" fill="#080709" />
+            <path d="M132 268 C134 295, 146 318, 162 342" stroke="#45191c" stroke-width="2" fill="none" />
+          </svg>
+          <img src="avatar.png?v=5" alt="Nova portrait" onload="this.classList.add('loaded')" onerror="this.remove()" />
+        </div>
+      </div>
+    </div>
+
+    <div class="home-content">
+      <h1><span class="plain-text" data-i18n="hero_hi">Merhaba, Ben</span> <span id="hero-name">Nova</span></h1>
+      <h3 class="typing-text">
+        <span class="plain-text" data-i18n="hero_ima">Ben bir</span> <span id="typed-role">Kreatif Direktör</span><span class="cursor" aria-hidden="true"></span>
+      </h3>
+      <p id="hero-bio">
+        Lorem ipsum dolor sit, amet consectetur adipisicing elit. Minus labore dolores esse.
+        Odit similique doloribus tenetur doloremque, sunt commodi in ipsa repudiandae debitis
+        deleniti blanditiis quibusdam quaerat neque asperiores ea.
+      </p>
+
+      <div class="social-icons">
+        <a id="link-linkedin" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+        </a>
+
+        <a id="link-github" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+          </svg>
+        </a>
+
+        <a id="link-x" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+
+        <a id="link-instagram" href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+      </div>
+
+      <button type="button" class="btn" id="hire-btn" data-i18n="btn_hire">İletişime Geç</button>
+    </div>
+  </main>
+
+  <!-- SAYFA 2: SERVICES -->
+  <section id="page-services" class="page subpage">
+    <div class="page-head">
+      <h2 class="page-title" data-i18n="title_services">Sunduğum <span>Hizmetler</span></h2>
+      <p class="page-sub" data-i18n="sub_services">Hikâye anlatıcılığı, web mimarisi ve görsel prodüksiyon.</p>
+    </div>
+    <div id="services-grid" class="cards-grid"></div>
+  </section>
+
+  <!-- SAYFA 3: SKILLS -->
+  <section id="page-skills" class="page subpage">
+    <div class="page-head">
+      <h2 class="page-title" data-i18n="title_skills">Temel <span>Yetenekler</span></h2>
+      <p class="page-sub" data-i18n="sub_skills">Teknik ve yaratıcı yetkinlik seviyeleri.</p>
+    </div>
+    <div id="skills-list" class="skills-grid"></div>
+  </section>
+
+  <!-- SAYFA 4: SETUP / PC SPECS -->
+  <section id="page-setup" class="page subpage">
+    <div class="page-head">
+      <h2 class="page-title" data-i18n="title_setup">Bilgisayar <span>Özellikleri</span></h2>
+      <p class="page-sub" data-i18n="sub_setup">İş istasyonu ve oyun donanım bileşenleri.</p>
+    </div>
+    <div id="setup-grid" class="setup-grid"></div>
+  </section>
+
+  <!-- SAYFA 5: EXPERIENCE -->
+  <section id="page-experience" class="page subpage">
+    <div class="page-head">
+      <h2 class="page-title" data-i18n="title_experience">İş <span>Deneyimi</span></h2>
+      <p class="page-sub" data-i18n="sub_experience">Seçili roller ve yaratıcı yönetmenlik projeleri.</p>
+    </div>
+    <div id="experience-list" class="timeline-list"></div>
+  </section>
+
+  <!-- SAYFA 7: CONTACT -->
+  <section id="page-contact" class="page subpage">
+    <div class="page-head">
+      <h2 class="page-title" data-i18n="title_contact">Bana <span>Ulaşın</span></h2>
+      <p class="page-sub" data-i18n="sub_contact">Freelance projeler ve yaratıcı iş birlikleri için müsaitim.</p>
+    </div>
+    <div class="contact-layout">
+      <div class="contact-info">
+        <div class="info-box">
+          <span class="info-label" data-i18n="lbl_discord">Discord</span>
+          <a id="contact-discord" href="https://discord.com" target="_blank" rel="noopener noreferrer" class="info-link">username</a>
+        </div>
+        <div class="info-box">
+          <span class="info-label" data-i18n="lbl_instagram">Instagram</span>
+          <a id="contact-instagram" href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" class="info-link">@username</a>
+        </div>
+        <div class="info-box">
+          <span class="info-label" data-i18n="lbl_location">Konum</span>
+          <strong id="contact-location">İstanbul / Uzaktan</strong>
+        </div>
+      </div>
+
+      <form id="contact-form" class="contact-form">
+        <input type="text" id="msg-name" placeholder="Adınız" data-i18n-ph="ph_name" required />
+        <input type="text" id="msg-email" placeholder="E-posta veya Discord Adınız" data-i18n-ph="ph_email" required />
+        <textarea id="msg-text" rows="4" placeholder="Mesajınız" data-i18n-ph="ph_msg" required></textarea>
+        <button type="submit" class="btn" data-i18n="btn_send">Mesaj Gönder</button>
+        <p id="contact-feedback" class="form-feedback hidden"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- UFAK ADMIN PANELİ MODAL -->
+  <div id="admin-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+    <div class="admin-card">
+      <div class="modal-head">
+        <h2 id="admin-title" data-i18n="adm_title">🔐 Admin Paneli</h2>
+        <button id="admin-close" class="close-btn" type="button" aria-label="Close">×</button>
+      </div>
+
+      <!-- Giriş Ekranı -->
+      <form id="admin-login-form" class="admin-login">
+        <p class="admin-hint" data-i18n="adm_hint">İçerikleri yönetmek için PIN girin (varsayılan: <code>1234</code>)</p>
+        <input type="password" id="admin-pin" placeholder="PIN (1234)" required />
+        <button type="submit" class="btn" data-i18n="adm_unlock">🔓 Kilidi Aç</button>
+        <p id="admin-login-error" class="form-error hidden" data-i18n="adm_pin_err">❌ Hatalı PIN.</p>
+      </form>
+
+      <!-- Yönetim Alanı -->
+      <div id="admin-dashboard" class="admin-dashboard hidden">
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab active" data-atab="profile" data-i18n="adm_tab_profile">Profil</button>
+          <button type="button" class="admin-tab" data-atab="items" data-i18n="adm_tab_sections">Bölümler</button>
+          <button type="button" class="admin-tab" data-atab="inbox"><span data-i18n="adm_tab_msgs">Mesajlar</span> (<span id="inbox-count">0</span>)</button>
+          <button type="button" class="admin-tab" data-atab="security" data-i18n="adm_tab_security">Şifre</button>
+        </div>
+
+        <!-- Sekme 1: Profil Düzenle -->
+        <form id="admin-profile-form" class="admin-pane active">
+          <label><span data-i18n="adm_lbl_name">İsim</span> <input type="text" id="edit-name" required /></label>
+          <label><span data-i18n="adm_lbl_roles">Roller (virgülle ayırın)</span> <input type="text" id="edit-roles" required /></label>
+          <label><span data-i18n="adm_lbl_bio">Biyografi</span> <textarea id="edit-bio" rows="3" required></textarea></label>
+          <div class="admin-row-2">
+            <label><span data-i18n="lbl_discord">Discord</span> <input type="text" id="edit-discord" placeholder="username" /></label>
+            <label><span data-i18n="lbl_location">Konum</span> <input type="text" id="edit-location" required /></label>
+          </div>
+          <div class="admin-row-2">
+            <label><span>Discord URL</span> <input type="text" id="edit-discord-url" placeholder="https://discord.com/users/..." /></label>
+            <label><span>Instagram URL</span> <input type="text" id="edit-instagram" placeholder="https://instagram.com/username" /></label>
+          </div>
+          <div class="admin-row-2">
+            <label><span>YouTube URL</span> <input type="text" id="edit-youtube" placeholder="https://youtube.com/@username" /></label>
+            <label><span>X (Twitter) URL</span> <input type="text" id="edit-x" placeholder="https://x.com/username" /></label>
+          </div>
+          <div class="admin-row-2">
+            <label><span>GitHub URL</span> <input type="text" id="edit-github" placeholder="https://github.com/username" /></label>
+            <label><span>LinkedIn URL</span> <input type="text" id="edit-linkedin" placeholder="https://linkedin.com/in/username" /></label>
+          </div>
+          <div class="admin-actions">
+            <button type="submit" class="btn" data-i18n="adm_save">Kaydet</button>
+            <button type="button" id="reset-data-btn" class="btn-ghost" data-i18n="adm_reset">Varsayılana Dön</button>
+          </div>
+          <p id="admin-save-status" class="form-feedback hidden" data-i18n="adm_saved">Kaydedildi!</p>
+        </form>
+
+        <!-- Sekme 2: Bölüm Öğeleri Ekle/Sil (Kategorilere Ayrılmış) -->
+        <div id="admin-items-pane" class="admin-pane">
+          <div class="admin-cat-tabs" id="admin-cat-tabs">
+            <button type="button" class="admin-cat-btn active" data-cat="services" data-i18n="nav_services">Hizmetler</button>
+            <button type="button" class="admin-cat-btn" data-cat="skills" data-i18n="nav_skills">Yetenekler</button>
+            <button type="button" class="admin-cat-btn" data-cat="setup" data-i18n="nav_setup">Sistem</button>
+            <button type="button" class="admin-cat-btn" data-cat="experience" data-i18n="nav_experience">Deneyim</button>
+          </div>
+          <form id="admin-add-item-form" class="admin-add-form">
+            <input type="text" id="add-title" placeholder="Başlık" data-i18n-ph="adm_ph_title" required />
+            <input type="text" id="add-meta" placeholder="Değer / % / Yıl" data-i18n-ph="adm_ph_meta" required />
+            <input type="text" id="add-desc" class="full-span" placeholder="Kısa açıklama" data-i18n-ph="adm_ph_desc" />
+            <input type="text" id="add-url" class="full-span" placeholder="Bağlantı URL (opsiyonel, örn. Epey linki)" data-i18n-ph="adm_ph_url" />
+            <div class="admin-form-btns full-span">
+              <button type="submit" class="btn" id="admin-item-submit" data-i18n="adm_add">➕ Ekle</button>
+              <button type="button" class="btn-ghost hidden" id="admin-item-cancel" data-i18n="adm_cancel">İptal</button>
+            </div>
+          </form>
+          <div id="admin-items-list" class="admin-list"></div>
+        </div>
+
+        <!-- Sekme 3: Gelen İletişim Mesajları -->
+        <div id="admin-inbox-pane" class="admin-pane">
+          <div id="admin-inbox-list" class="admin-list"></div>
+        </div>
+
+        <!-- Sekme 4: Admin Şifre / PIN Değiştirme -->
+        <form id="admin-security-form" class="admin-pane">
+          <label><span data-i18n="adm_old_pin">Mevcut Şifre / PIN</span> <input type="password" id="sec-old-pin" required /></label>
+          <label><span data-i18n="adm_new_pin">Yeni Şifre / PIN</span> <input type="password" id="sec-new-pin" minlength="4" required /></label>
+          <label><span data-i18n="adm_confirm_pin">Yeni Şifre (Tekrar)</span> <input type="password" id="sec-confirm-pin" minlength="4" required /></label>
+          <button type="submit" class="btn" data-i18n="adm_change_pin">Şifreyi Güncelle</button>
+          <p id="admin-sec-status" class="form-feedback hidden"></p>
+          <p id="admin-sec-error" class="form-error hidden"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
