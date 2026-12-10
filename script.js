@@ -28,6 +28,7 @@
       sub_skills: "Teknik ve yaratıcı yetkinlik seviyeleri.",
       title_setup: "Bilgisayar <span>Özellikleri</span>",
       sub_setup: "İş istasyonu ve oyun donanım bileşenleri.",
+      title_setup_history: "Deneyimlenen &amp; <span>Yenilenen Donanımlar</span>",
       title_education: "Eğitim <span>Geçmişi</span>",
       sub_education: "Akademik geçmiş ve sertifikalar.",
       title_experience: "İş <span>Deneyimi</span>",
@@ -52,8 +53,15 @@
       adm_pin_err: "Hatalı PIN.",
       adm_tab_profile: "Profil",
       adm_tab_sections: "Bölümler",
+      adm_tab_media: "Medya",
       adm_tab_msgs: "Mesajlar",
       adm_tab_security: "Şifre",
+      adm_audio_type: "Ses Kaynağı Türü",
+      adm_audio_url: "Ses / Platform Linki",
+      adm_snow_toggle: "Kar Yağışı Efekti",
+      adm_test_audio: "Sesi Test Et",
+      opt_ambient: "Yerleşik Ambient Ses",
+      opt_mp3: "MP3 / Doğrudan Ses URL",
       adm_old_pin: "Mevcut Şifre / PIN",
       adm_new_pin: "Yeni Şifre / PIN",
       adm_confirm_pin: "Yeni Şifre (Tekrar)",
@@ -99,6 +107,7 @@
       sub_skills: "Technical & creative proficiency levels.",
       title_setup: "PC <span>Setup</span>",
       sub_setup: "Workstation & gaming hardware specifications.",
+      title_setup_history: "Hardware <span>Upgrade History</span>",
       title_education: "My <span>Education</span>",
       sub_education: "Academic background and certifications.",
       title_experience: "Work <span>Experience</span>",
@@ -123,8 +132,15 @@
       adm_pin_err: "Incorrect PIN.",
       adm_tab_profile: "Profile",
       adm_tab_sections: "Sections",
+      adm_tab_media: "Media",
       adm_tab_msgs: "Messages",
       adm_tab_security: "Security",
+      adm_audio_type: "Audio Source Type",
+      adm_audio_url: "Audio / Platform Link",
+      adm_snow_toggle: "Snowfall Effect",
+      adm_test_audio: "Test Audio",
+      opt_ambient: "Built-in Ambient Sound",
+      opt_mp3: "MP3 / Direct Audio URL",
       adm_old_pin: "Current Password / PIN",
       adm_new_pin: "New Password / PIN",
       adm_confirm_pin: "Confirm New Password",
@@ -510,6 +526,12 @@
         { title: "⌨️ Klavye", meta: "RGB Gaming Keyboard", desc: "RGB Oyuncu Klavyesi", url: "https://www.epey.com/klavye-mouse/" },
         { title: "🎧 Kulaklık", meta: "Studio / Gaming Headset", desc: "53mm Sürücü • USB", url: "https://www.epey.com/kulaklik/" },
         { title: "🪟 İşletim Sistemi", meta: "Microsoft Windows 11 Pro", desc: "64-bit", url: "https://www.microsoft.com/tr-tr/windows/windows-11" }
+      ],
+      setupHistory: [
+        { title: "🎮 Ekran Kartı Yenilemesi", meta: "Önceki → Güncel", desc: "8GB Çift Fanlı GPU → 16GB Triple-Fan GPU (3 Fanlı) yükseltmesi." },
+        { title: "🖥️ Monitör Deneyimi & Geçişi", meta: "180Hz → 250Hz → 4K", desc: "34-inch Ultrawide Monitor (180 Hz) deneyiminden 27-inch Curved Monitor (250 Hz)'e geçiş; sırada 27-inch 4K 160Hz Monitor (4K 160 Hz)." },
+        { title: "💿 4 TB Depolama Revizyonu", meta: "Depolama", desc: "Previous SATA SSD serisinden yüksek kapasiteli 4TB SATA 3.0 SSD arşiv diskine geçiş." },
+        { title: "⚡ AM5 & DDR5 Platform Geçişi", meta: "Sistem Çekirdeği", desc: "Modern çok çekirdekli işlemci ve DDR5 bellek mimarisine tam yükseltme." }
       ]
     },
     en: {
@@ -556,6 +578,12 @@
         { title: "⌨️ Keyboard", meta: "RGB Gaming Keyboard", desc: "RGB Gaming Keyboard", url: "https://www.epey.com/klavye-mouse/" },
         { title: "🎧 Headphones", meta: "Studio / Gaming Headset", desc: "53mm Drivers • USB", url: "https://www.epey.com/kulaklik/" },
         { title: "🪟 Operating System", meta: "Microsoft Windows 11 Pro", desc: "64-bit", url: "https://www.microsoft.com/en-us/windows/windows-11" }
+      ],
+      setupHistory: [
+        { title: "🎮 GPU Upgrade", meta: "Previous → Current", desc: "Upgraded from 8GB Dual-Fan GPU to 16GB Triple-Fan GPU (Triple-Fan)." },
+        { title: "🖥️ Display Evolution", meta: "180Hz → 250Hz → 4K", desc: "Moved from 34-inch Ultrawide Monitor (180 Hz) to 27-inch Curved Monitor (250 Hz); next up: 27-inch 4K 160Hz Monitor (4K 160 Hz)." },
+        { title: "💿 4 TB Storage Revision", meta: "Storage", desc: "Transitioned from Previous SATA SSD series to high-capacity 4TB SATA 3.0 SSD archive drive." },
+        { title: "⚡ AM5 & DDR5 Platform", meta: "Core Upgrade", desc: "Full platform upgrade to Full platform upgrade to modern multi-core CPU and DDR5 memory." }
       ]
     }
   };
@@ -607,6 +635,11 @@
     discord: "username",
     discordUrl: "https://discord.com",
     location: "",
+    media: {
+      audioType: "ambient",
+      audioUrl: "",
+      snowEnabled: true
+    },
     socials: {
       instagram: "https://instagram.com/username",
       youtube: "https://youtube.com",
@@ -737,14 +770,25 @@
     applyLanguage(chosen);
   });
 
-  // Ses Kontrolü
+  // Ses Kontrolü (Ambient / MP3 / YouTube / Spotify)
   let isAudioPlaying = false;
   let hasExternalAudio = false;
   let audioCtx = null;
   let masterGain = null;
+  const embedDock = document.getElementById("embed-player-dock");
 
   bgVideo.addEventListener("canplay", () => bgMedia.classList.add("is-ready"));
   bgAudio.addEventListener("canplaythrough", () => { hasExternalAudio = true; });
+
+  function parseYouTubeId(url) {
+    const m = (url || "").match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : null;
+  }
+
+  function parseSpotifyEmbed(url) {
+    const m = (url || "").match(/open\.spotify\.com\/(track|album|playlist|episode)\/([A-Za-z0-9]+)/);
+    return m ? `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator&theme=0` : null;
+  }
 
   function startAmbientAudio() {
     if (!audioCtx) {
@@ -780,21 +824,66 @@
     }
   }
 
+  function stopAllAudio() {
+    bgAudio.pause();
+    stopAmbientAudio();
+    if (embedDock) {
+      embedDock.innerHTML = "";
+      embedDock.classList.add("hidden");
+      embedDock.classList.remove("yt-hidden");
+    }
+  }
+
+  async function playConfiguredAudio(customMedia) {
+    const media = customMedia || { ...defaultData.media, ...(siteData.media || {}) };
+    stopAllAudio();
+
+    if (media.audioType === "youtube") {
+      const ytId = parseYouTubeId(media.audioUrl);
+      if (!ytId) return { ok: false, msg: "Geçerli bir YouTube linki girin." };
+      embedDock.classList.remove("hidden");
+      embedDock.classList.add("yt-hidden");
+      embedDock.innerHTML = `<iframe height="80" src="https://www.youtube.com/embed/${ytId}?autoplay=1&loop=1&playlist=${ytId}" allow="autoplay; encrypted-media"></iframe>`;
+      return { ok: true, msg: "YouTube ses oynatıcı başlatıldı." };
+    }
+
+    if (media.audioType === "spotify") {
+      const spUrl = parseSpotifyEmbed(media.audioUrl);
+      if (!spUrl) return { ok: false, msg: "Geçerli bir Spotify (track/playlist/album) linki girin." };
+      embedDock.classList.remove("hidden", "yt-hidden");
+      embedDock.innerHTML = `<iframe height="80" src="${spUrl}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+      return { ok: true, msg: "Spotify mini oynatıcı hazır." };
+    }
+
+    if (media.audioType === "mp3" && media.audioUrl) {
+      bgAudio.src = media.audioUrl;
+      bgAudio.volume = 0.65;
+      try {
+        await bgAudio.play();
+        return { ok: true, msg: "MP3 / ses dosyası çalıyor." };
+      } catch {
+        return { ok: false, msg: "MP3 yüklenemedi veya tarayıcı oynatmayı engelledi." };
+      }
+    }
+
+    if (hasExternalAudio && media.audioType === "ambient") {
+      bgAudio.volume = 0.65;
+      await bgAudio.play().catch(() => startAmbientAudio());
+    } else {
+      startAmbientAudio();
+    }
+    return { ok: true, msg: "Yerleşik ambient ses çalıyor." };
+  }
+
   audioToggle.addEventListener("click", async () => {
     isAudioPlaying = !isAudioPlaying;
     audioToggle.setAttribute("aria-pressed", String(isAudioPlaying));
     audioIconOff.classList.toggle("hidden", isAudioPlaying);
     audioIconOn.classList.toggle("hidden", !isAudioPlaying);
     if (isAudioPlaying) {
-      if (hasExternalAudio) {
-        bgAudio.volume = 0.65;
-        await bgAudio.play().catch(() => startAmbientAudio());
-      } else {
-        startAmbientAudio();
-      }
+      await playConfiguredAudio();
     } else {
-      bgAudio.pause();
-      stopAmbientAudio();
+      stopAllAudio();
     }
   });
 
@@ -916,6 +1005,17 @@
       })
       .join("");
 
+    document.getElementById("setup-history-list").innerHTML = getLocalizedSection("setupHistory")
+      .map(
+        (sh) => `
+        <div class="timeline-item">
+          <span class="timeline-year">${escapeHtml(sh.meta)}</span>
+          <h3>${escapeHtml(sh.title)}</h3>
+          <p>${escapeHtml(sh.desc)}</p>
+        </div>`
+      )
+      .join("");
+
     document.getElementById("experience-list").innerHTML = getLocalizedSection("experience")
       .map(
         (ex) => `
@@ -1030,6 +1130,7 @@
       const key = tab.dataset.atab;
       if (key === "profile") document.getElementById("admin-profile-form").classList.add("active");
       if (key === "items") document.getElementById("admin-items-pane").classList.add("active");
+      if (key === "media") document.getElementById("admin-media-form").classList.add("active");
       if (key === "inbox") document.getElementById("admin-inbox-pane").classList.add("active");
       if (key === "security") document.getElementById("admin-security-form").classList.add("active");
     });
@@ -1072,9 +1173,56 @@
     document.getElementById("edit-x").value = socials.x;
     document.getElementById("edit-github").value = socials.github;
     document.getElementById("edit-linkedin").value = socials.linkedin;
+
+    const media = { ...defaultData.media, ...(siteData.media || {}) };
+    document.getElementById("edit-audio-type").value = media.audioType || "ambient";
+    document.getElementById("edit-audio-url").value = media.audioUrl || "";
+    document.getElementById("edit-snow-enabled").checked = media.snowEnabled !== false;
+
     renderAdminItems();
     renderAdminInbox();
   }
+
+  document.getElementById("test-audio-btn").addEventListener("click", async () => {
+    const okEl = document.getElementById("admin-media-status");
+    const errEl = document.getElementById("admin-media-error");
+    okEl.classList.add("hidden");
+    errEl.classList.add("hidden");
+
+    const testMedia = {
+      audioType: document.getElementById("edit-audio-type").value,
+      audioUrl: document.getElementById("edit-audio-url").value.trim()
+    };
+    const res = await playConfiguredAudio(testMedia);
+    if (res.ok) {
+      isAudioPlaying = true;
+      audioToggle.setAttribute("aria-pressed", "true");
+      audioIconOff.classList.add("hidden");
+      audioIconOn.classList.remove("hidden");
+      okEl.textContent = res.msg;
+      okEl.classList.remove("hidden");
+    } else {
+      errEl.textContent = res.msg;
+      errEl.classList.remove("hidden");
+    }
+  });
+
+  document.getElementById("admin-media-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const snowOn = document.getElementById("edit-snow-enabled").checked;
+    siteData.media = {
+      audioType: document.getElementById("edit-audio-type").value,
+      audioUrl: document.getElementById("edit-audio-url").value.trim(),
+      snowEnabled: snowOn
+    };
+    saveData(siteData);
+    applySnowState();
+    const okEl = document.getElementById("admin-media-status");
+    document.getElementById("admin-media-error").classList.add("hidden");
+    okEl.textContent = i18n[currentLang].adm_saved || "Kaydedildi!";
+    okEl.classList.remove("hidden");
+    setTimeout(() => okEl.classList.add("hidden"), 2500);
+  });
 
   document.getElementById("admin-profile-form").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -1253,8 +1401,18 @@
 
   applyLanguage(currentLang);
 
-  // Gerçekçi Kar Yağışı Efekti (#snow-canvas)
+  // Gerçekçi Kar Yağışı Efekti (#snow-canvas) + Admin Aç/Kapat Desteği
   const snowCanvas = document.getElementById("snow-canvas");
+  let snowEnabled = (siteData.media ? siteData.media.snowEnabled : true) !== false;
+
+  function applySnowState() {
+    snowEnabled = (siteData.media ? siteData.media.snowEnabled : true) !== false;
+    if (snowCanvas) {
+      snowCanvas.classList.toggle("hidden", !snowEnabled);
+    }
+  }
+  applySnowState();
+
   if (snowCanvas) {
     const sCtx = snowCanvas.getContext("2d");
     let sw = window.innerWidth;
@@ -1307,26 +1465,28 @@
       const dt = Math.min((now - lastSnowTime) / 16.6667, 3);
       lastSnowTime = now;
 
-      sCtx.clearRect(0, 0, sw, sh);
-      for (const f of flakes) {
-        f.phase += f.swayFreq * dt;
-        f.y += f.vy * dt;
-        f.x += (f.vx + Math.sin(f.phase) * f.swayAmp) * dt;
+      if (snowEnabled) {
+        sCtx.clearRect(0, 0, sw, sh);
+        for (const f of flakes) {
+          f.phase += f.swayFreq * dt;
+          f.y += f.vy * dt;
+          f.x += (f.vx + Math.sin(f.phase) * f.swayAmp) * dt;
 
-        if (f.y > sh + 10) {
-          f.y = -10;
-          f.x = Math.random() * sw;
-        }
-        if (f.x > sw + 10) f.x = -10;
-        if (f.x < -10) f.x = sw + 10;
+          if (f.y > sh + 10) {
+            f.y = -10;
+            f.x = Math.random() * sw;
+          }
+          if (f.x > sw + 10) f.x = -10;
+          if (f.x < -10) f.x = sw + 10;
 
-        if (f.crystal) {
-          drawCrystal(f.x, f.y, f.r, f.alpha);
-        } else {
-          sCtx.fillStyle = `rgba(255, 255, 255, ${f.alpha.toFixed(2)})`;
-          sCtx.beginPath();
-          sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          sCtx.fill();
+          if (f.crystal) {
+            drawCrystal(f.x, f.y, f.r, f.alpha);
+          } else {
+            sCtx.fillStyle = `rgba(255, 255, 255, ${f.alpha.toFixed(2)})`;
+            sCtx.beginPath();
+            sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            sCtx.fill();
+          }
         }
       }
       requestAnimationFrame(renderSnow);

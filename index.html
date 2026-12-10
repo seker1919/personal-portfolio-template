@@ -216,6 +216,11 @@
       <p class="page-sub" data-i18n="sub_setup">İş istasyonu ve oyun donanım bileşenleri.</p>
     </div>
     <div id="setup-grid" class="setup-grid"></div>
+
+    <div class="setup-history-block">
+      <h3 class="sub-section-title" data-i18n="title_setup_history">Deneyimlenen &amp; <span>Yenilenen Donanımlar</span></h3>
+      <div id="setup-history-list" class="timeline-list"></div>
+    </div>
   </section>
 
   <!-- SAYFA 5: EXPERIENCE -->
@@ -280,6 +285,7 @@
         <div class="admin-tabs">
           <button type="button" class="admin-tab active" data-atab="profile" data-i18n="adm_tab_profile">Profil</button>
           <button type="button" class="admin-tab" data-atab="items" data-i18n="adm_tab_sections">Bölümler</button>
+          <button type="button" class="admin-tab" data-atab="media" data-i18n="adm_tab_media">Medya</button>
           <button type="button" class="admin-tab" data-atab="inbox"><span data-i18n="adm_tab_msgs">Mesajlar</span> (<span id="inbox-count">0</span>)</button>
           <button type="button" class="admin-tab" data-atab="security" data-i18n="adm_tab_security">Şifre</button>
         </div>
@@ -333,7 +339,34 @@
           <div id="admin-items-list" class="admin-list"></div>
         </div>
 
-        <!-- Sekme 3: Gelen İletişim Mesajları -->
+        <!-- Sekme 3: Medya, Ses & Kar Efekti -->
+        <form id="admin-media-form" class="admin-pane">
+          <label>
+            <span data-i18n="adm_audio_type">Ses Kaynağı Türü</span>
+            <select id="edit-audio-type">
+              <option value="ambient" data-i18n="opt_ambient">Yerleşik Ambient Ses</option>
+              <option value="mp3" data-i18n="opt_mp3">MP3 / Doğrudan Ses URL</option>
+              <option value="youtube">YouTube Linki</option>
+              <option value="spotify">Spotify Linki</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="adm_audio_url">Ses / Platform Linki</span>
+            <input type="text" id="edit-audio-url" placeholder="https://... (mp3, youtube.com, open.spotify.com)" />
+          </label>
+          <label class="toggle-row">
+            <span data-i18n="adm_snow_toggle">Kar Yağışı Efekti</span>
+            <input type="checkbox" id="edit-snow-enabled" checked />
+          </label>
+          <div class="admin-actions">
+            <button type="button" id="test-audio-btn" class="btn-ghost" data-i18n="adm_test_audio">Sesi Test Et</button>
+            <button type="submit" class="btn" data-i18n="adm_save">Kaydet</button>
+          </div>
+          <p id="admin-media-status" class="form-feedback hidden"></p>
+          <p id="admin-media-error" class="form-error hidden"></p>
+        </form>
+
+        <!-- Sekme 4: Gelen İletişim Mesajları -->
         <div id="admin-inbox-pane" class="admin-pane">
           <div id="admin-inbox-list" class="admin-list"></div>
         </div>
@@ -350,6 +383,9 @@
       </div>
     </div>
   </div>
+
+  <!-- Platform Ses Oynatıcı Yuvası (YouTube / Spotify için) -->
+  <div id="embed-player-dock" class="embed-dock hidden" aria-label="Medya Oynatıcı"></div>
 
   <script src="script.js"></script>
 </body>
